@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.ck-editor__editable {
+    min-height: 200px;
+    resize: vertical;
+    overflow: auto;
+}
+
+/* Custom styles for responsive admin tables */
+@media screen and (max-width: 768px) {
+    .responsive-table thead {
+        display: none;
+        /* Sembunyikan header tabel di mobile */
+    }
+
+    .responsive-table tr {
+        display: block;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .responsive-table td {
+        display: block;
+        text-align: right;
+        /* Pindahkan data ke kanan */
+        border-bottom: 1px dotted #ccc;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .responsive-table td::before {
+        content: attr(data-label);
+        /* Tampilkan label dari atribut data-label */
+        float: left;
+        /* Pindahkan label ke kiri */
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+}
